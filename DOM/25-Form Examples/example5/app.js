@@ -1,5 +1,6 @@
-const myform = document.myfrm;
-const select = myform.lngnames;
-select.addEventListener("change", (e) => {
-	alert("You selected:" + e.target.value);
+let myForm = document.myfrm;
+let list = myForm.lngnames;
+
+list.addEventListener("change", ()=>{
+	alert("you selected : " +list.value)
 });

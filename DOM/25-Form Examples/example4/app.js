@@ -1,29 +1,36 @@
-const myform = document.frmlogin;
-const txtusername = myform.txtuser;
-const txtpassword = myform.txtpwd;
-const spnunameerror = document.getElementById("unameerror");
-const spnpwderror = document.getElementById("pwderror");
-spnunameerror.innerText = spnpwderror.innerText = "";
+let myForm = document.frmlogin;
+let txtUser = myForm.txtuser;
+let txtPwd = myForm.txtpwd;
+let span1 = document.querySelector("#unameerror");
+let span2 = document.querySelector("#pwderror");
 
-myform.addEventListener("submit", (e) => {
-	const user = txtusername.value;
-	const pwd = txtpassword.value;
-	let isValid = true;
-	if (user.length === 0) {
-		spnunameerror.innerText = "Username cannot be blank!";
-		spnunameerror.style.color = "crimson";
-		isValid = false;
-	} else {
-		spnunameerror.innerText = "";
+
+const validate = (username,password)=>{
+	let status = true;
+	
+	if(username.length===0){
+		span1.innerText="Username is required !"
+		span1.style.color="crimson";
+		status = false;
+	}else{
+		span1.innerText="";
 	}
-	if (pwd.length === 0) {
-		spnpwderror.innerText = "Password cannot be blank!";
-		spnpwderror.style.color = "crimson";
-		isValid = false;
-	} else {
-		spnpwderror.innerText = "";
+
+	if(password.length===0){
+		span2.innerText="Password is required !"
+		span2.style.color="crimson";
+		status = false;
+	}else{
+		span2.innerText="";
 	}
-	if (isValid === false) {
+	return status;
+};
+
+myForm.addEventListener("submit", (e)=>{
+	let username = txtUser.value;
+	let password = txtPwd.value;
+	let status = validate(username,password);
+	if(!status){
 		e.preventDefault();
 	}
 });

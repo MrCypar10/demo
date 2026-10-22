@@ -1,12 +1,15 @@
-const myform = document.frmcontact;
-const txtEmailId = myform.txtEmail;
-const span = document.querySelector("#error");
-txtEmailId.addEventListener("blur", () => {
-	if (!txtEmailId.value.includes("@")) {
-		span.innerHTML = "Please enter a correct email.";
+let myForm = document.frmcontact;
+let email = myForm.txtEmail;
+let sp1 = document.querySelector("#error");
+
+email.addEventListener("blur",()=>{
+	if(!email.value.includes("@")){
+		sp1.innerText = "Please input a Valid Email.";
 	}
 });
-txtEmailId.addEventListener("focus", () => {
-	txtEmailId.value = "";
-	span.innerHTML = "";
+
+email.addEventListener("focus",()=>{
+	sp1.innerText = "";
+	email.value = "";
+
 });
